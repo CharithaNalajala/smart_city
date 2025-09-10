@@ -2,41 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Urban Issue Reporting Platform Design System
+   Civic-tech theme with professional blues and sustainable greens
+   All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core civic blue palette */
+    --background: 210 30% 98%;
+    --foreground: 215 25% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 215 25% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 215 25% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Civic primary - professional blue */
+    --primary: 215 85% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 215 85% 40%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Sustainable secondary - green */
+    --secondary: 155 65% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-hover: 155 65% 45%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Neutral tones */
+    --muted: 210 15% 95%;
+    --muted-foreground: 215 15% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 200 85% 55%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Status colors */
+    --success: 155 65% 50%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 45 90% 55%;
+    --warning-foreground: 215 25% 15%;
+    
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 210 20% 90%;
+    --input: 210 20% 95%;
+    --ring: 215 85% 45%;
 
-    --radius: 0.5rem;
+    /* Design system tokens */
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --radius-lg: 1rem;
+
+    /* Civic gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(215 85% 45%) 0%, hsl(155 65% 50%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(210 15% 98%) 100%);
+    --gradient-status: linear-gradient(90deg, hsl(215 85% 45%) 0%, hsl(200 85% 55%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 12px -2px hsl(215 25% 15% / 0.08);
+    --shadow-hover: 0 8px 24px -4px hsl(215 25% 15% / 0.12);
+    --shadow-focus: 0 0 0 3px hsl(215 85% 45% / 0.2);
+
+    /* Animation tokens */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease-out;
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +131,63 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* Hero section styling */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  /* Custom shadows */
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-fast {
+    transition: var(--transition-fast);
+  }
+
+  /* Status indicators */
+  .status-reported {
+    @apply bg-muted text-muted-foreground;
+  }
+  
+  .status-review {
+    @apply bg-warning/10 text-warning-foreground border-warning/20;
+  }
+  
+  .status-progress {
+    @apply bg-accent/10 text-accent-foreground border-accent/20;
+  }
+  
+  .status-resolved {
+    @apply bg-success/10 text-success-foreground border-success/20;
+  }
+
+  /* Interactive elements */
+  .interactive-card {
+    @apply transition-smooth hover:shadow-hover hover:-translate-y-1 cursor-pointer;
+  }
+
+  /* Focus states */
+  .focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
   }
 }
